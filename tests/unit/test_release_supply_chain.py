@@ -23,7 +23,7 @@ PUBLIC_RELEASE_TRUTH = (
     "只有資產實際出現在 Release 且 checksum／attestation 驗證通過，才視為已發布與可驗證。"
 )
 CURRENT_RELEASE_DOCS = (
-    ROOT / "README.md",
+    ROOT / "README.zh-TW.md",
     ROOT / "docs" / "QUICKSTART.md",
     ROOT / "docs" / "operations" / "ROLLBACK.md",
     ROOT / ".github" / "workflows" / "README.md",
@@ -36,6 +36,15 @@ def test_current_release_docs_match_public_release_evidence() -> None:
         text = path.read_text(encoding="utf-8")
         assert PUBLIC_RELEASE_TRUTH in text, path
         assert "目前 repository 是 private" not in text, path
+
+
+def test_english_readme_matches_public_release_evidence() -> None:
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert (
+        f"The repository is currently public; the v{PUBLISHED_VERSION} Release publicly provides"
+        in text
+    )
+    assert "The repository is currently private" not in text
 
 
 def test_release_workflow_binds_assets_to_one_verified_tag_commit() -> None:

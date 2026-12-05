@@ -24,7 +24,7 @@ def test_public_installation_guides_name_the_current_release() -> None:
     version = _published_version()
     release_truth = f"目前 repository 是 public；v{version} Release 公開提供"
     for path in (
-        "README.md",
+        "README.zh-TW.md",
         "docs/QUICKSTART.md",
         "docs/operations/ROLLBACK.md",
         ".github/workflows/README.md",
@@ -32,7 +32,12 @@ def test_public_installation_guides_name_the_current_release() -> None:
     ):
         assert release_truth in _read(path), path
 
-    assert f"目前穩定版請使用 `v{version}`" in _read("README.md")
+    assert f"目前穩定版請使用 `v{version}`" in _read("README.zh-TW.md")
+    english_readme = _read("README.md")
+    assert f"The repository is currently public; the v{version} Release publicly provides" in (
+        english_readme
+    )
+    assert f"Use `v{version}` for the current stable release." in english_readme
     assert f"目前穩定版為 `v{version}`" in _read("docs/QUICKSTART.md")
     assert f'PRODUCT_VERSION = "{version}"' in _read("website/lib/product.ts")
 
