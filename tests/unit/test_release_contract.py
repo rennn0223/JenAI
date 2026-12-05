@@ -41,9 +41,11 @@ def test_release_version_is_consistent_across_package_lock_and_living_docs() -> 
         assert match is not None, f"{path.name} has no machine-checkable 對應版本"
         assert match.group(1) == version, f"{path.name} targets v{match.group(1)}, not v{version}"
 
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.zh-TW.md").read_text(encoding="utf-8")
+    english_readme = (ROOT / "README.md").read_text(encoding="utf-8")
     handoff = (ROOT / "docs" / "product" / "HANDOFF.md").read_text(encoding="utf-8")
     assert f"## 狀態（v{version}" in readme
+    assert f"## Status (v{version}" in english_readme
     handoff_title = handoff.splitlines()[0]
     assert f"目前版本 v{version}" in handoff_title
 
